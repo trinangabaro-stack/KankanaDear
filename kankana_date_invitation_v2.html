@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>For My Dear Kankana 💗</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:linear-gradient(135deg,#ffe0e9,#f8c8d9,#fff0f4);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#713e52;overflow-x:hidden}
+.card{width:min(100%,460px);min-height:560px;background:#fffafd;border:1px solid #fff;border-radius:30px;padding:26px 22px 22px;box-shadow:0 22px 65px #a74f6b30;text-align:center;position:relative;overflow:hidden}
+.top{font-size:12px;letter-spacing:2px;color:#c17b91;font-weight:800;text-transform:uppercase}.progress{height:6px;background:#f8e3eb;border-radius:10px;margin:15px 0 24px;overflow:hidden}.bar{height:100%;width:16.6%;background:linear-gradient(90deg,#ed83a5,#f5b1c5);border-radius:10px;transition:width .3s}
+.emoji{font-size:54px;margin:12px 0 4px;filter:drop-shadow(0 6px 8px #e9a1b966)}h1{font-size:clamp(25px,7vw,34px);line-height:1.15;color:#a74466;margin:10px 0}p{color:#987080;line-height:1.5;margin:10px 0 20px;font-size:15px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:20px 0}.duration-choices{position:relative;min-height:112px;align-items:center}.duration-choices .choice{min-height:66px}.choice{padding:15px 9px;border:1.5px solid #f1cbd8;border-radius:17px;background:#fff5f8;color:#814e60;font-size:15px;font-weight:750;cursor:pointer;box-shadow:0 5px 12px #b75e7910}.choice:active{transform:scale(.97)}.choice.selected{background:#ffe0ea;border-color:#e7789d;box-shadow:0 0 0 2px #f5b3c8}
+.actions{display:flex;justify-content:center;gap:12px;align-items:center;min-height:62px;position:relative;margin-top:16px}.primary,.secondary{border:0;border-radius:999px;padding:13px 24px;font-size:16px;font-weight:850;cursor:pointer}.primary{background:#e96f98;color:#fff;box-shadow:0 7px 16px #b75e7930}.secondary{background:#f5e8ed;color:#8c6572}.primary:disabled{opacity:.4;cursor:not-allowed}
+#runaway{position:relative}.note{font-size:12px;color:#bd91a0;margin-top:20px}.step{display:none}.step.active{display:block;animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#summary{background:#fff0f5;border-radius:18px;padding:15px;text-align:left;font-size:14px;line-height:1.8;margin:15px 0}.tiny{font-size:11px;color:#c195a3}
+.confetti{position:fixed;top:-30px;pointer-events:none;animation:fall 4s linear forwards;z-index:5}@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
+</style></head>
+<body>
+<main class="card">
+ <div class="top">A little date plan for you 💌</div><div class="progress"><div class="bar" id="bar"></div></div>
+ <section class="step active" id="s0"><div class="emoji">💗</div><h1>My Dear Kankana</h1><p>I have a very important question for you…<br>Would you make me the happiest and go on a date with me? 🌷</p><div class="actions"><button class="primary" onclick="next(1)">Yes, I’d love to! 💖</button><button class="secondary" id="noStart">No 🙈</button></div><div class="note">P.S. I really hope you say yes ✨</div></section>
+ <section class="step" id="s1"><div class="emoji">🍜</div><h1>What shall we eat?</h1><p>Choose your date-food mood, Kankana!</p><div class="choices" data-group="food">
+ <button class="choice">🥟 Momos</button><button class="choice">🍝 Chowmein</button><button class="choice">🍕 Pizza</button><button class="choice">🍔 Burger</button><button class="choice">🍦 Ice cream</button><button class="choice">🧋 Milk tea</button><button class="choice">🍰 Cake</button><button class="choice">🍟 Fries</button><button class="choice">Me 🫦</button></div></section>
+ <section class="step" id="s2"><div class="emoji">⏰</div><h1>How long is our date?</h1><p>Pick honestly… I might want extra time with you. 🥹</p><div class="choices" data-group="duration"><button class="choice" id="short">Less than 1 hour 🙈</button><button class="choice">1–2 hours 💞</button><button class="choice">More than 2 hours 🌙</button><button class="choice">All day! 🥰</button></div><p class="tiny">The “Less than 1 hour” option is a little shy…</p><button class="primary" onclick="next(3)">Next 🌸</button></section>
+ <section class="step" id="s3"><div class="emoji">🌆</div><h1>Where should we go?</h1><p>Pick the vibe for our little adventure.</p><div class="choices" data-group="place"><button class="choice">☕ Cute café</button><button class="choice">🌳 Park walk</button><button class="choice">🛍️ Shopping</button><button class="choice">🎬 Movie</button><button class="choice">🌇 Sunset spot</button><button class="choice">🎮 Games & fun</button></div></section>
+ <section class="step" id="s4"><div class="emoji">🎀</div><h1>One more thing…</h1><p>What kind of date outfit vibe?</p><div class="choices" data-group="outfit"><button class="choice">✨ Cute & pretty</button><button class="choice">👟 Casual & comfy</button><button class="choice">🖤 Stylish</button><button class="choice">💗 Anything you like</button></div></section>
+ <section class="step" id="s5"><div class="emoji">🥹💗</div><h1>Is it a date, then?</h1><p>Kankana, I’m already looking forward to it. Confirm our little plan?</p><div class="actions"><button class="primary" onclick="finish()">YES! It's a date 💖</button><button class="secondary" onclick="toast('No pressure — take your time 💗')">Let me think 🌷</button></div></section>
+ <section class="step" id="s6"><div class="emoji">💐</div><h1>YAY, Kankana!</h1><p>Our date plan is ready. I can’t wait to spend some lovely time together. 💗</p><div id="summary"></div><button class="primary" onclick="copyPlan()">Copy our date plan 📋</button><div class="note" id="copied"></div></section>
+ <div class="note">made with lots of courage & affection 💌</div>
+</main>
+<script>
+let page=0,answers={};const total=6;
+function show(n){document.querySelectorAll('.step').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');page=n;document.getElementById('bar').style.width=(n===6?100:(n+1)/total*100)+'%'}
+function next(n){let groups=document.querySelectorAll('#s'+page+' .choices');groups.forEach(g=>{let selected=g.querySelector('.selected');if(selected)answers[g.dataset.group]=selected.textContent.trim()});show(n)}
+const nextPageForGroup={food:2,duration:3,place:4,outfit:5};
+document.querySelectorAll('.choices').forEach(g=>g.addEventListener('click',e=>{
+ let b=e.target.closest('.choice');if(!b)return;
+ if(b.id==='short'){return;}
+ g.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));
+ b.classList.add('selected');
+ answers[g.dataset.group]=b.textContent.trim();
+ const target=nextPageForGroup[g.dataset.group];
+ if(target!==undefined)setTimeout(()=>show(target),280);
+}));
+function dodge(el){let parent=el.parentElement,rect=parent.getBoundingClientRect();el.style.position='absolute';let maxX=Math.max(0,rect.width-el.offsetWidth),maxY=Math.max(0,rect.height-el.offsetHeight);el.style.left=(Math.random()*maxX)+'px';el.style.top=(Math.random()*maxY)+'px';}
+document.getElementById('noStart').addEventListener('pointerenter',e=>dodge(e.currentTarget));document.getElementById('noStart').addEventListener('click',e=>{e.preventDefault();dodge(e.currentTarget);toast('Hehe, try YES 💗')});
+document.getElementById('short').addEventListener('pointerenter',e=>dodge(e.currentTarget));
+document.getElementById('short').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();dodge(e.currentTarget);toast('Less than an hour? I was hoping to spend longer with you 💗')});
+function finish(){let g=document.querySelector('#s5');let lines=['Food','Date length','Place','Outfit'];let keys=['food','duration','place','outfit'];document.getElementById('summary').innerHTML=lines.map((l,i)=>'<b>'+l+':</b> '+(answers[keys[i]]||'Your choice') ).join('<br>');show(6);for(let i=0;i<35;i++){let e=document.createElement('div');e.className='confetti';e.textContent=['💗','🌸','✨','💕'][i%4];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*1.5+'s';e.style.fontSize=(16+Math.random()*18)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),5500)}}
+function copyPlan(){let t='Our date plan for Kankana 💗\n'+['Food: '+(answers.food||'Your choice'),'Time: '+(answers.duration||'Your choice'),'Place: '+(answers.place||'Your choice'),'Outfit: '+(answers.outfit||'Your choice')].join('\n');if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>document.getElementById('copied').textContent='Copied! Send this plan 💌').catch(()=>document.getElementById('copied').textContent=t)}else document.getElementById('copied').textContent=t}
+function toast(t){let old=document.getElementById('toast');if(old)old.remove();let x=document.createElement('div');x.id='toast';x.textContent=t;x.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#713e52;color:white;padding:12px 18px;border-radius:20px;z-index:10';document.body.appendChild(x);setTimeout(()=>x.remove(),1900)}
+</script></body></html>
